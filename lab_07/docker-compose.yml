@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
   db:
     image: mysql:8.0
@@ -12,7 +10,6 @@ services:
       MYSQL_PASSWORD: wp_password
     volumes:
       - ./db:/var/lib/mysql
-      # Esto importará tu base de datos automáticamente la primera vez:
       - ./db_backup.sql:/docker-entrypoint-initdb.d/backup.sql
     command: --default-authentication-plugin=mysql_native_password --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
 
@@ -29,5 +26,10 @@ services:
       WORDPRESS_DB_USER: wp_user
       WORDPRESS_DB_PASSWORD: wp_password
       WORDPRESS_DB_NAME: wordpress_db
+      WORDPRESS_CONFIG_EXTRA: |
+        define( 'WP_HOME', 'http://localhost:8080' );
+        define( 'WP_SITEURL', 'http://localhost:8080' );
+        define( 'TEMPLATE', 'alimentosrico - v2' );
+        define( 'STYLESHEET', 'aalimentosrico - v2' );
     volumes:
-      - ./wordpress:/var/www/html
+      - ./alimentosrico - v2:/var/www/html/wp-content/themes/alimentosrico - v2
