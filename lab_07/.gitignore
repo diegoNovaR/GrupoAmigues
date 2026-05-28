@@ -1,0 +1,11 @@
+# Ignorar la base de datos interna de Docker
+db/
+
+# Ignorar archivos de configuración del sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Opcional pero recomendado: Ignorar archivos de configuración de IDEs
+.vscode/
+.idea/
