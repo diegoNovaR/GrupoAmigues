@@ -1,0 +1,146 @@
+/* ============================================================
+   LAYOUT.CSS  – Header, nav, estructuras de página
+   Rico Alimentos Theme
+   ============================================================ */
+
+/* ── Header ───────────────────────────────────────────────── */
+.site-header {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  z-index: 100;
+  height: var(--header-h);
+  background: transparent;
+  transition:
+    background var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out);
+}
+
+/* Header con fondo al hacer scroll */
+.site-header.is-scrolled {
+  background: var(--color-white);
+  box-shadow: var(--shadow-sm);
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.header__logo img,
+.header__logo svg { height: 48px; width: auto; }
+
+.header__logo-text {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+/* Navegación principal */
+.nav__list {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.nav__list li a {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--color-dark);
+  position: relative;
+  padding-block-end: 4px;
+}
+
+.nav__list li a::after {
+  content: '';
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-start: 0;
+  width: 0;
+  height: 2px;
+  background: var(--color-primary);
+  transition: width var(--dur-base) var(--ease-out);
+}
+
+.nav__list li a:hover::after,
+.nav__list li.current-menu-item a::after { width: 100%; }
+
+/* Header transparente (sobre hero): texto blanco */
+.site-header:not(.is-scrolled) .nav__list li a { color: var(--color-white); }
+.site-header:not(.is-scrolled) .header__logo-text { color: var(--color-white); }
+.site-header:not(.is-scrolled) .header__logo img { filter: brightness(0) invert(1); }
+
+/* Botón hamburguesa */
+.header__burger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: var(--space-2);
+}
+
+.burger__line {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: currentColor;
+  border-radius: 2px;
+  transition: transform var(--dur-base) var(--ease-out), opacity var(--dur-base);
+}
+
+.header__burger[aria-expanded="true"] .burger__line:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.header__burger[aria-expanded="true"] .burger__line:nth-child(2) { opacity: 0; }
+.header__burger[aria-expanded="true"] .burger__line:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ── Mobile nav ───────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .header__burger { display: flex; }
+
+  .header__nav {
+    position: fixed;
+    inset: var(--header-h) 0 0;
+    background: var(--color-white);
+    padding: var(--space-8) var(--container-pad);
+    transform: translateX(100%);
+    transition: transform var(--dur-slow) var(--ease-out);
+    overflow-y: auto;
+    z-index: 99;
+  }
+
+  .header__nav.is-open { transform: translateX(0); }
+
+  .nav__list {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-6);
+  }
+
+  .nav__list li a { font-size: var(--text-xl); color: var(--color-dark) !important; }
+
+  .site-main { padding-block-start: var(--header-h); }
+}
+
+/* ── Espaciado de secciones ───────────────────────────────── */
+.site-main > section {
+  padding-block: var(--section-py);
+}
+
+/* Hero no tiene padding-top (es full-screen) */
+.hero { padding-block: 0; }
+
+/* ── Skip link accesibilidad ──────────────────────────────── */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 0;
+  background: var(--color-primary);
+  color: var(--color-white);
+  padding: var(--space-3) var(--space-6);
+  z-index: 999;
+  font-weight: 700;
+}
+
+.skip-link:focus { top: 0; }

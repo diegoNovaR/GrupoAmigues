@@ -1,0 +1,71 @@
+/* ============================================================
+   NEWSLETTER.CSS – Módulo: newsletter
+   ============================================================ */
+.newsletter {
+  position: relative;
+  background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary) 100%);
+  overflow: hidden;
+}
+
+.newsletter__bg {
+  position: absolute; inset: 0; z-index: 0;
+  background-image:
+    radial-gradient(circle at 20% 50%, rgba(255,255,255,.06) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(255,166,35,.15) 0%, transparent 40%);
+  pointer-events: none;
+}
+
+.newsletter__inner {
+  position: relative; z-index: 1;
+  max-width: 680px; margin-inline: auto;
+  text-align: center; padding-block: var(--section-py);
+}
+
+.newsletter__icon { margin: 0 auto var(--space-6); }
+.newsletter__titulo {
+  font-family: var(--font-display); font-size: clamp(var(--text-2xl), 3vw, var(--text-4xl));
+  font-weight: 700; color: var(--color-white);
+  margin-bottom: var(--space-4);
+}
+.newsletter__texto {
+  font-size: var(--text-lg); color: rgba(255,255,255,.80);
+  margin-bottom: var(--space-8); line-height: 1.7;
+}
+
+.newsletter__form {}
+.newsletter__field-wrap {
+  display: flex; gap: 0; max-width: 520px; margin-inline: auto;
+  background: var(--color-white); border-radius: var(--radius-full);
+  padding: 4px; box-shadow: 0 8px 32px rgba(0,0,0,.20);
+}
+.newsletter__input {
+  flex: 1; border: none; outline: none; background: transparent;
+  padding: 0.75rem 1.25rem; font-size: var(--text-base);
+  font-family: var(--font-body); color: var(--color-dark);
+  border-radius: var(--radius-full);
+}
+.newsletter__input::placeholder { color: var(--color-gray-500); }
+
+.newsletter__submit {
+  flex-shrink: 0; position: relative; overflow: hidden;
+}
+.btn-loading { position: absolute; display: none; }
+.newsletter__submit.is-loading .btn-text { visibility: hidden; }
+.newsletter__submit.is-loading .btn-loading { display: flex; align-items: center; }
+
+.spinner {
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.newsletter__msg {
+  margin-top: var(--space-4); font-size: var(--text-sm);
+  color: rgba(255,255,255,.90); min-height: 1.5em;
+}
+.newsletter__msg.is-error { color: #FFD6D6; }
+
+@media (max-width: 560px) {
+  .newsletter__field-wrap { flex-direction: column; border-radius: var(--radius-lg); }
+  .newsletter__input { padding: 0.875rem 1.25rem; }
+  .newsletter__submit { border-radius: var(--radius-full); }
+}
